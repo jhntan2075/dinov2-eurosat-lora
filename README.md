@@ -21,7 +21,7 @@ Proyecto de la tarea académica final de **1INF52 Deep Learning (PUCP, 2026-2)**
 - **Respuesta a la pregunta de investigación:** sí. Ambos modelos caen al pasar a regiones nuevas (7.2 pts el congelado, 5.9 pts LoRA), pero la ventaja de LoRA **crece** fuera de las regiones de entrenamiento (+2.20 pts, positiva en las 3 semillas, McNemar exacto p < 10⁻⁶). La hipótesis H2 (que LoRA perdería su ventaja) **se rechaza** según la regla fijada antes de ejecutar.
 - La partición aleatoria sobreestima en ~6 pts el rendimiento en regiones nuevas. La caída se concentra en clases agrícolas (cultivos permanentes −31 a −34 pts).
 - Ablaciones: el rango casi no importa; adaptar los 4 últimos bloques mejora +0.7 pts (interna) y +0.8 pts (fuera) en 3 semillas.
-- Informe final: `informe/Informe_final_DINOv2_EuroSAT_LoRA.docx` (IEEE, 5 págs.). Detalle de decisiones, predicciones y resultados en `DESIGN_LOG.md`.
+- Detalle de decisiones, predicciones registradas y resultados en `DESIGN_LOG.md`.
 
 ## Resultados del E2 (Colab, Tesla T4, semilla 42)
 
@@ -41,15 +41,11 @@ Proyecto de la tarea académica final de **1INF52 Deep Learning (PUCP, 2026-2)**
 ├── E3_regiones_ablaciones.ipynb  # notebook del E3 tal como se ejecutó en Colab (20 corridas)
 ├── src/eurosat_lora/        # paquete: datos, LoRA, entrenamiento, partición geográfica, experimentos, análisis
 ├── app/                     # demo Streamlit (base vs LoRA): streamlit run app/streamlit_app.py
-├── informe/                 # informe final (Word, IEEE) y su generador
 ├── tests/                   # pruebas en CPU (pytest)
 ├── DESIGN_LOG.md            # cuaderno de decisiones (decisiones, hipótesis, resultados, uso de IA)
 ├── requirements.txt
-├── scripts/
-│   └── C1_ejemplos_prediccion.py   # celda extra: predicciones individuales + McNemar exacto pareado
-├── poster/                  # póster WAIMLAp 2026 (A0): PDF para imprimir y PPTX editable
-├── abstract/                # abstract WAIMLAp 2026 en LaTeX (.tex + figura) y PDF compilado
-├── docs/                    # informe de avance (Word) y diagrama de Gantt
+├── scripts/                 # E3: coordenadas (EuroSAT MS), partición geográfica, análisis y corridas de Colab;
+│                            # C1_ejemplos_prediccion.py: predicciones individuales del E2
 ├── splits/                  # coordenadas de EuroSAT (desde EuroSAT MS) y partición geográfica
 ├── results/                 # tablas CSV/JSON; E3_corridas/ = las 20 corridas del E3; E3_corridas_A5s/ = réplica de 4 bloques (semillas 0 y 1)
 ├── figures/                 # figuras PNG (se generan al ejecutar)
@@ -88,12 +84,10 @@ streamlit run app/streamlit_app.py                 # demo
 - Versiones y hardware de cada ejecución en `results/entorno.json`.
 - Todos los hiperparámetros están en la celda de configuración del notebook y en `DESIGN_LOG.md`.
 
-## Póster y abstract (WAIMLAp 2026)
+## Predicciones individuales (E2)
 
-- **Póster:** `poster/Poster_DINOv2_EuroSAT_LoRA.pdf` (A0, para imprimir) y `.pptx` (editable). Incluye el pipeline completo, el diagrama de LoRA, los resultados de las fases A y B y predicciones individuales reales del conjunto de test.
-- **Abstract:** `abstract/Abstract_DINOv2_EuroSAT_LoRA.tex` (compilar con `pdflatex` dos veces; la figura `fig_predicciones.png` va en la misma carpeta) y el PDF compilado.
-- **Predicciones individuales:** `scripts/C1_ejemplos_prediccion.py` se pega como última celda del notebook después de *Ejecutar todo*. Genera `figures/C1_prediction_examples.png`, `results/C1_predicciones_ejemplo.csv` y `results/C1_mcnemar_exacto.json`.
-- **Nota:** el McNemar del póster (χ² = 9.56, p ≈ 0.002) es una cota conservadora (peor caso). El McNemar exacto con predicciones pareadas está en `results/C3_mcnemar_exacto.csv` (E3).
+- `scripts/C1_ejemplos_prediccion.py` se pega como última celda del notebook E2 después de *Ejecutar todo*. Genera `figures/C1_prediction_examples.png` y `results/C1_predicciones_ejemplo.csv`.
+- El McNemar exacto con predicciones pareadas (3 semillas, todas las particiones) está en `results/C3_mcnemar_exacto.csv` (E3).
 
 ## Datos y modelos (licencias)
 - **EuroSAT** — Helber, P., Bischke, B., Dengel, A., Borth, D. (2019). *EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification.* IEEE JSTARS 12(7), 2217–2226. [GitHub](https://github.com/phelber/EuroSAT) · [Zenodo](https://zenodo.org/records/7711810). Licencia MIT; imágenes Copernicus Sentinel-2 sujetas a sus términos de uso.
